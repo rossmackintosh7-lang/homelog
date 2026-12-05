@@ -23,7 +23,7 @@
 - [x] G5: Cloudflare deployment configuration is valid
   CHECK: test -f wrangler.jsonc && test -f worker.js && npx --yes wrangler deploy --dry-run && echo cloudflare-config-valid
   EXPECT: cloudflare-config-valid
-  EVIDENCE: automatic-evidence=v1; definition-sha256=1f742ded495cd51b0fa8a772e89455cf5db1f8cdb2a7132247e8b21c94b791b8; exit=0; EXPECT=matched; output-sha256=4296d418d28aee8d5c46a6f65573ac43abc6fe7ae35e6b9e8fc09c66378d6905; output-bytes=293; shell=/bin/sh; cwd=/Users/rossmackintosh/Documents/Codex/2026-12-05/c; path=0112c39b64c0/23 entries
+  EVIDENCE: automatic-evidence=v1; definition-sha256=1f742ded495cd51b0fa8a772e89455cf5db1f8cdb2a7132247e8b21c94b791b8; exit=0; EXPECT=matched; output-sha256=5a8171905ba27b3c6fed4e9e2e33d7d4dfa451d43836d4bd53cc5b7ee077ad15; output-bytes=472; shell=/bin/sh; cwd=/Users/rossmackintosh/Documents/Codex/2026-12-05/c; path=0112c39b64c0/23 entries
 
 - [x] G6: deployed site responds with HomeLog
   CHECK: test -n "$DEPLOYED_URL" && node -e "fetch(process.env.DEPLOYED_URL).then(async r=>{let t=await r.text();if(!r.ok||!t.includes('HomeLog'))process.exit(1);console.log('cloudflare-live-ok')})"
@@ -34,3 +34,13 @@
   CHECK: node --check app.js && rg -q "roleSwitcher" index.html app.js && rg -q "moduleFileInput" app.js && rg -q "data-module=\"agreement\"|data-module=\"issue\"|data-module=\"field\"" index.html && echo workflow-hooks-present
   EXPECT: workflow-hooks-present
   EVIDENCE: automatic-evidence=v1; definition-sha256=9f728a5959246acd5f276409e75a1a870340955f2bcc54d0c45530ac40ac4d5e; exit=0; EXPECT=matched; output-sha256=19bf981517e6eb751d719d5095e0d5a4d49d32521f95e2c5dc1e5ed546e24613; output-bytes=23; shell=/bin/sh; cwd=/Users/rossmackintosh/Documents/Codex/2026-12-05/c; path=0112c39b64c0/23 entries
+
+- [x] G8: production API exposes D1 and R2 bindings
+  CHECK: node -e "const b='https://homelog.rossmackintosh7.workers.dev';Promise.all([fetch(b+'/api/health').then(r=>r.json()),fetch(b+'/api/properties').then(r=>r.json()),fetch(b+'/api/inspections').then(r=>r.json())]).then(([h,p,i])=>{if(!h.ok||!h.database||!h.files||p.properties.length!==3||i.inspections.length!==3)process.exit(1);console.log('backend-api-ok')})"
+  EXPECT: backend-api-ok
+  EVIDENCE: automatic-evidence=v1; definition-sha256=9a6a3b1c8d6733a2fe5718974b49586fca8e3743c75fcdec9e3a50ef793ab367; exit=0; EXPECT=matched; output-sha256=38ecc5364685f581b1301f7be1e85d39711d7dc861784b8e85adcb2e7127b572; output-bytes=15; shell=/bin/sh; cwd=/Users/rossmackintosh/Documents/Codex/2026-12-05/c; path=0112c39b64c0/23 entries
+
+- [x] G9: production API accepts an issue, message and file upload
+  CHECK: node -e "const b='https://homelog.rossmackintosh7.workers.dev';Promise.all([fetch(b+'/api/issues',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({title:'gate issue',description:'verification'})}),fetch(b+'/api/messages',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({body:'gate message'})}),fetch(b+'/api/files?key=gate/check.txt',{method:'PUT',headers:{'content-type':'text/plain'},body:'HomeLog gate'})]).then(async([i,m,f])=>{if(i.status!==201||m.status!==201||f.status!==201)process.exit(1);console.log('write-api-ok')})"
+  EXPECT: write-api-ok
+  EVIDENCE: automatic-evidence=v1; definition-sha256=473bd7c25367b562998be67a941c010f43a2f40c0ce71f73a6fd6e05f664e863; exit=0; EXPECT=matched; output-sha256=54da217fc2fc8240d3d606dbb535809d58738a4319ca635e9a298ebde3367455; output-bytes=13; shell=/bin/sh; cwd=/Users/rossmackintosh/Documents/Codex/2026-12-05/c; path=0112c39b64c0/23 entries
