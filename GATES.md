@@ -19,3 +19,13 @@
   CHECK: node -e "const http=require('http'); const fs=require('fs'); const s=http.createServer((q,r)=>{r.end(fs.readFileSync('index.html'))}).listen(4173,()=>http.get('http://127.0.0.1:4173',res=>{let d='';res.on('data',x=>d+=x);res.on('end',()=>{if(res.statusCode!==200||!d.includes('BorgRadar'))process.exit(1);console.log('served-page-ok');s.close()})}))"
   EXPECT: served-page-ok
   EVIDENCE: automatic-evidence=v1; definition-sha256=647132aeda5a856510708c0407ba69b537d10a4530a8dca4390f924b3f309204; exit=0; EXPECT=matched; output-sha256=bdd4b037c8e12ddb013f99399d8e7325e6fff005048aa9e3e6e4910ee9cbb9d9; output-bytes=15; shell=/bin/sh; cwd=/Users/rossmackintosh/Documents/Codex/2026-12-05/c; path=0112c39b64c0/23 entries
+
+- [x] G5: Cloudflare deployment configuration is valid
+  CHECK: test -f wrangler.jsonc && test -f worker.js && npx --yes wrangler deploy --dry-run && echo cloudflare-config-valid
+  EXPECT: cloudflare-config-valid
+  EVIDENCE: automatic-evidence=v1; definition-sha256=1f742ded495cd51b0fa8a772e89455cf5db1f8cdb2a7132247e8b21c94b791b8; exit=0; EXPECT=matched; output-sha256=4296d418d28aee8d5c46a6f65573ac43abc6fe7ae35e6b9e8fc09c66378d6905; output-bytes=293; shell=/bin/sh; cwd=/Users/rossmackintosh/Documents/Codex/2026-12-05/c; path=0112c39b64c0/23 entries
+
+- [ ] G6: deployed site responds with BorgRadar
+  CHECK: test -n "$DEPLOYED_URL" && node -e "fetch(process.env.DEPLOYED_URL).then(async r=>{let t=await r.text();if(!r.ok||!t.includes('BorgRadar'))process.exit(1);console.log('cloudflare-live-ok')})"
+  EXPECT: cloudflare-live-ok
+  EVIDENCE: pending
