@@ -27,7 +27,7 @@
     </aside>
 
     <main class="main-content">
-      <header class="topbar"><div class="mobile-brand">◎ HomeLog</div><div class="breadcrumbs">Workspace <span>/</span> <b id="breadcrumbCurrent">Overview</b></div><div class="top-actions"><button class="icon-button" id="globalSearch" aria-label="Search">⌕</button><button class="icon-button" id="notifications" aria-label="Notifications">♧<i></i></button><div class="user-avatar">RM</div></div></header>
+      <header class="topbar"><div class="mobile-brand">◎ HomeLog</div><div class="breadcrumbs">Workspace <span>/</span> <b id="breadcrumbCurrent">Overview</b></div><div class="top-actions"><select id="roleSwitcher" aria-label="Switch portal role"><option value="agent">Agent workspace</option><option value="renter">Renter portal</option><option value="admin">Company admin</option></select><button class="icon-button" id="globalSearch" aria-label="Search">⌕</button><button class="icon-button" id="notifications" aria-label="Notifications">♧<i></i></button><div class="user-avatar">RM</div></div></header>
 
       <div class="page-wrap">
         <section class="welcome-row"><div><p class="eyebrow">Monday, 5 December 2026</p><h1>Good morning, Ross.</h1><p class="subhead">Here’s the state of your properties at a glance.</p></div><button class="primary-button" id="newInspection"><span>＋</span> New inspection</button></section>
@@ -38,6 +38,8 @@
           <article class="metric-card"><div class="metric-top"><span class="metric-icon coral">⚒</span><span class="trend down">↓ 3 this week</span></div><strong>5</strong><span>Open repair tasks</span><div class="avatar-stack"><i>AK</i><i>JS</i><i>+3</i></div></article>
           <article class="metric-card highlight"><div class="metric-top"><span class="metric-icon mint">✓</span><span class="trend green">On track</span></div><strong>92%</strong><span>Portfolio documentation</span><div class="progress-track mint-track"><i style="width:92%"></i></div></article>
         </section>
+
+        <section class="module-strip" aria-label="HomeLog workflows"><div class="module-intro"><p class="eyebrow">HomeLog workspace</p><h2 id="portalTitle">Agent operations</h2><p id="portalDescription">Capture evidence, manage tenancy paperwork and keep renters informed.</p></div><div class="module-grid"><button class="module-card" data-module="agreement"><span>✍</span><b>Tenancy agreements</b><small>Review, sign and track</small></button><button class="module-card" data-module="reference"><span>◎</span><b>Reference checks</b><small>Collect and record answers</small></button><button class="module-card" data-module="upload"><span>⇧</span><b>Docs & images</b><small>Upload evidence securely</small></button><button class="module-card" data-module="field"><span>⌂</span><b>Agent inspections</b><small>Pre-rental and in-tenancy</small></button><button class="module-card" data-module="issue"><span>!</span><b>Log an issue</b><small>Renter repair reporting</small></button><button class="module-card" data-module="messages"><span>◌</span><b>Messages</b><small>Stay in touch with the agent</small></button></div></section>
 
         <section class="content-grid">
           <div class="panel inspections-panel"><div class="panel-head"><div><h2>Active inspections</h2><p>Keep handovers moving.</p></div><button class="text-button">View all <span>→</span></button></div><div class="inspection-list" id="inspectionList"></div></div>

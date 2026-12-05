@@ -29,3 +29,8 @@
   CHECK: test -n "$DEPLOYED_URL" && node -e "fetch(process.env.DEPLOYED_URL).then(async r=>{let t=await r.text();if(!r.ok||!t.includes('HomeLog'))process.exit(1);console.log('cloudflare-live-ok')})"
   EXPECT: cloudflare-live-ok
   EVIDENCE: automatic-evidence=v1; definition-sha256=3ddd9923e9f6bd94a24e21bd35aefd50d9bf4fdbe3489c4cd7fd9f5a459e105f; exit=0; EXPECT=matched; output-sha256=559e2091593381344e6200134f4c176aa8ba9c955bf5e46893c3a1191ebd60df; output-bytes=19; shell=/bin/sh; cwd=/Users/rossmackintosh/Documents/Codex/2026-12-05/c; path=0112c39b64c0/23 entries
+
+- [x] G7: renter, agent and document workflow hooks are present
+  CHECK: node --check app.js && rg -q "roleSwitcher" index.html app.js && rg -q "moduleFileInput" app.js && rg -q "data-module=\"agreement\"|data-module=\"issue\"|data-module=\"field\"" index.html && echo workflow-hooks-present
+  EXPECT: workflow-hooks-present
+  EVIDENCE: automatic-evidence=v1; definition-sha256=9f728a5959246acd5f276409e75a1a870340955f2bcc54d0c45530ac40ac4d5e; exit=0; EXPECT=matched; output-sha256=19bf981517e6eb751d719d5095e0d5a4d49d32521f95e2c5dc1e5ed546e24613; output-bytes=23; shell=/bin/sh; cwd=/Users/rossmackintosh/Documents/Codex/2026-12-05/c; path=0112c39b64c0/23 entries
