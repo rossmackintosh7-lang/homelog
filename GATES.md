@@ -25,7 +25,7 @@
   EXPECT: cloudflare-config-valid
   EVIDENCE: automatic-evidence=v1; definition-sha256=1f742ded495cd51b0fa8a772e89455cf5db1f8cdb2a7132247e8b21c94b791b8; exit=0; EXPECT=matched; output-sha256=4296d418d28aee8d5c46a6f65573ac43abc6fe7ae35e6b9e8fc09c66378d6905; output-bytes=293; shell=/bin/sh; cwd=/Users/rossmackintosh/Documents/Codex/2026-12-05/c; path=0112c39b64c0/23 entries
 
-- [ ] G6: deployed site responds with BorgRadar
+- [x] G6: deployed site responds with BorgRadar
   CHECK: test -n "$DEPLOYED_URL" && node -e "fetch(process.env.DEPLOYED_URL).then(async r=>{let t=await r.text();if(!r.ok||!t.includes('BorgRadar'))process.exit(1);console.log('cloudflare-live-ok')})"
   EXPECT: cloudflare-live-ok
-  EVIDENCE: pending
+  EVIDENCE: automatic-evidence=v1; definition-sha256=3a04c8d50d823910ee25011577fc2e24b4b1e95685b6f2be12f18fdadb3af138; exit=0; EXPECT=matched; output-sha256=559e2091593381344e6200134f4c176aa8ba9c955bf5e46893c3a1191ebd60df; output-bytes=19; shell=/bin/sh; cwd=/Users/rossmackintosh/Documents/Codex/2026-12-05/c; path=0112c39b64c0/23 entries
