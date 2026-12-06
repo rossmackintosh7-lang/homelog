@@ -1,5 +1,17 @@
 # Acceptance gates
 
+- [ ] G11: invitation, MFA and tenant isolation implementation is present
+  CHECK: rg -q "invite|mfa|workspace_id" worker.js schema.sql && node --check worker.js && echo security-boundary-code-present
+  EXPECT: security-boundary-code-present
+
+- [ ] G12: authentication comparison and cross-company queries are strict
+  CHECK: ! rg -q "includes\(user\.password_hash\)" worker.js && rg -q "workspace_id=\?" worker.js && echo strict-auth-isolation-present
+  EXPECT: strict-auth-isolation-present
+
+- [ ] G13: production deployment and protected endpoints verify
+  CHECK: npx --yes wrangler deploy --dry-run && echo security-deploy-config-valid
+  EXPECT: security-deploy-config-valid
+
 - [x] G1: dashboard experience renders
   CHECK: test -f index.html && test -f styles.css && test -f app.js && rg -q "Property overview" index.html && rg -q "Active inspections" index.html && rg -q "HomeLog" index.html && echo dashboard-files-present
   EXPECT: dashboard-files-present

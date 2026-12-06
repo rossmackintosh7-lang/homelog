@@ -1,0 +1,14 @@
+ALTER TABLE users ADD COLUMN mfa_secret TEXT;
+ALTER TABLE users ADD COLUMN mfa_enabled INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE properties ADD COLUMN workspace_id TEXT;
+ALTER TABLE inspections ADD COLUMN workspace_id TEXT;
+ALTER TABLE issues ADD COLUMN workspace_id TEXT;
+ALTER TABLE messages ADD COLUMN workspace_id TEXT;
+UPDATE properties SET workspace_id=(SELECT workspace_id FROM users ORDER BY created_at LIMIT 1) WHERE workspace_id IS NULL;
+UPDATE inspections SET workspace_id=(SELECT workspace_id FROM properties WHERE properties.id=inspections.property_id) WHERE workspace_id IS NULL;
+UPDATE issues SET workspace_id=(SELECT workspace_id FROM properties WHERE properties.id=issues.property_id) WHERE workspace_id IS NULL;
+UPDATE messages SET workspace_id=(SELECT workspace_id FROM properties WHERE properties.id=messages.property_id) WHERE workspace_id IS NULL;
+CREATE INDEX IF NOT EXISTS idx_properties_workspace ON properties(workspace_id);
+CREATE INDEX IF NOT EXISTS idx_inspections_workspace ON inspections(workspace_id);
+CREATE INDEX IF NOT EXISTS idx_issues_workspace ON issues(workspace_id);
+CREATE INDEX IF NOT EXISTS idx_messages_workspace ON messages(workspace_id);
